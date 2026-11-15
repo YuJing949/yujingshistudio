@@ -266,6 +266,11 @@ function SoundRouteLinks() {
       >
         {t("soundroute.open")}
       </a>
+      {/* 二维码只在电脑上显示：看作品集的人用手机扫码去户外试 */}
+      <div className="hidden lg:flex items-center gap-3">
+        <img src={`${MEDIA}/soundroute_qr.png`} alt="QR code for SoundRoute" className="w-[72px] h-[72px] block" />
+        <p className="text-sm leading-snug text-gray-500 max-w-[10em]">{t("soundroute.scan")}</p>
+      </div>
     </div>
   );
 }
