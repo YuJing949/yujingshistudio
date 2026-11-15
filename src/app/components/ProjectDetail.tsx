@@ -7,7 +7,7 @@ import { useLanguage } from "../contexts/LanguageContext";
 const MEDIA = "https://media.yujingshistudio.com";
 
 // 项目在页面上的顺序（和首页一致）
-const PROJECT_ORDER = ["4", "3", "1", "2"];
+const PROJECT_ORDER = ["1", "3", "4", "2"];
 
 // 排版：电脑上是两栏（标题在左、介绍在右；图片两栏，大小不必一样），手机上变成一栏，
 // 只有纯图片的网格在手机上仍保持两栏。
