@@ -7,7 +7,8 @@ import { useLanguage } from "../contexts/LanguageContext";
 const MEDIA = "https://media.yujingshistudio.com";
 
 // 项目在页面上的顺序（和首页一致）
-const PROJECT_ORDER = ["1", "3", "4", "2"];
+const PROJECT_ORDER = ["5", "1", "3", "4", "2"];
+const SOUNDROUTE_URL = "https://soundroute.yujingshistudio.com";
 
 // 排版：电脑上是两栏（标题在左、介绍在右；图片两栏，大小不必一样），手机上变成一栏，
 // 只有纯图片的网格在手机上仍保持两栏。
@@ -32,7 +33,7 @@ function Clip({ src, className = imgFull, place = "" }: { src: string; className
   );
 }
 
-function ProjectHeader({ id }: { id: string }) {
+function ProjectHeader({ id, extra }: { id: string; extra?: ReactNode }) {
   const { t } = useLanguage();
   return (
     <div className={`${twoCol} gap-y-6 mb-8 lg:mb-20`}>
@@ -42,6 +43,7 @@ function ProjectHeader({ id }: { id: string }) {
       <div className="flex flex-col gap-6">
         <p className={bodyText}>{t(`project.${id}.description`)}</p>
         <p className="text-base leading-snug font-bold">{t(`project.${id}.keywords`)}</p>
+        {extra}
       </div>
     </div>
   );
@@ -114,7 +116,7 @@ function OrbitalTime() {
           {t("project.4.extra")}
         </p>
       </div>
-      <Img src="/images/orbital-exploded.webp" alt={`${title} - exploded view with parts and materials`} place="mt-6 lg:mt-[60px]" />
+      <Img src={`${MEDIA}/time_exploded.webp`} alt={`${title} - exploded view with parts and materials`} place="mt-6 lg:mt-[60px]" />
     </>
   );
 }
@@ -144,11 +146,136 @@ function TravellersLivingRoom() {
   );
 }
 
+// 正方形循环视频：先试 MP4（所有浏览器都能播），没有的话退回原来的 MOV
+function SquareVideo({ name, caption }: { name: string; caption: string }) {
+  return (
+    <figure className="flex flex-col gap-2">
+      <video
+        className="w-full aspect-square object-cover block bg-gray-100"
+        poster={`${MEDIA}/${name}.jpg`}
+        autoPlay
+        loop
+        muted
+        playsInline
+        preload="metadata"
+      >
+        <source src={`${MEDIA}/${name}.mp4`} type="video/mp4" />
+        <source src={`${MEDIA}/${name}.mov`} type="video/quicktime" />
+      </video>
+      <figcaption className="text-[13px] lg:text-sm leading-snug text-gray-500">{caption}</figcaption>
+    </figure>
+  );
+}
+
+// 手机框：电脑上点按钮后，框里加载真实的 SoundRoute；手机上只显示截图
+function PhoneTry() {
+  const { t } = useLanguage();
+  const [live, setLive] = useState(false);
+  return (
+    <div className="w-[72%] lg:w-[64%] justify-self-center flex flex-col gap-4">
+      <div className="relative aspect-[9/19.5] box-border border-[10px] border-[#111111] rounded-[48px] bg-gray-100 overflow-hidden">
+        {live ? (
+          <iframe
+            src={SOUNDROUTE_URL}
+            title="SoundRoute"
+            allow="microphone; geolocation; accelerometer; gyroscope; magnetometer; autoplay"
+            className="absolute inset-0 w-full h-full"
+            style={{ border: 0 }}
+          />
+        ) : (
+          <>
+            <img
+              src={`${MEDIA}/soundroute_ui.jpg`}
+              alt="SoundRoute start screen"
+              className="absolute inset-0 w-full h-full object-cover block"
+            />
+            <button
+              type="button"
+              onClick={() => setLive(true)}
+              className="hidden lg:inline-flex absolute left-1/2 top-[40%] -translate-x-1/2 -translate-y-1/2 items-center gap-2 min-h-12 px-[22px] rounded-full bg-[#111111] text-white text-base whitespace-nowrap shadow-[0_8px_24px_rgba(20,30,80,0.25)] hover:opacity-90 transition-opacity"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <polygon points="6 4 20 12 6 20 6 4" />
+              </svg>
+              <span>{t("soundroute.tap")}</span>
+            </button>
+          </>
+        )}
+      </div>
+      <p className="hidden lg:block text-sm leading-snug text-gray-500 text-center">{t("soundroute.tapNote")}</p>
+    </div>
+  );
+}
+
+function SoundRoute() {
+  const { t } = useLanguage();
+  const steps = ["record", "listen", "city"];
+  return (
+    <>
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 lg:gap-5">
+        <SquareVideo name="walk1" caption={t("soundroute.video1")} />
+        <SquareVideo name="walk2" caption={t("soundroute.video2")} />
+      </div>
+      <div className={`${twoCol} gap-y-10 lg:gap-y-5 items-start py-5 lg:py-0 lg:mt-20`}>
+        <PhoneTry />
+        <div className="flex flex-col gap-5 lg:gap-7 lg:self-center lg:max-w-[34em]">
+          {steps.map((step) => (
+            <div key={step} className="flex flex-col gap-1.5">
+              <p className="text-base font-bold">{t(`soundroute.${step}.title`)}</p>
+              <p className={bodyText}>{t(`soundroute.${step}.text`)}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div className={`${twoCol} gap-y-6 pt-14 pb-4 lg:pt-[100px] lg:pb-10`}>
+        <div className="flex flex-col gap-2">
+          <p className="text-base text-gray-500">{t("parrot.label")}</p>
+          <h2 className="font-bold tracking-tight leading-[1.05] text-[32px] lg:text-5xl">{t("parrot.title")}</h2>
+        </div>
+        <div className="flex flex-col gap-6">
+          <p className={bodyText}>{t("parrot.text")}</p>
+          <p className="text-base leading-snug font-bold">{t("parrot.keywords")}</p>
+          <p className="text-sm leading-snug text-gray-500">{t("parrot.meta")}</p>
+        </div>
+      </div>
+      <Img src={`${MEDIA}/parrot_studio.jpg`} alt="Parrot worn on the shoulder under an umbrella" />
+      <div className={`${twoCol} gap-y-3 lg:gap-y-5 lg:items-end`}>
+        <Img
+          src={`${MEDIA}/parrot_sketches.jpg`}
+          alt="Parrot sketches, 3D-printed parts and connection iterations"
+          className="w-full h-auto lg:h-[954px] object-cover object-top block"
+        />
+        <div className="flex flex-col gap-6 lg:gap-10">
+          <p className={`${bodyText} italic lg:max-w-[22em]`}>{t("parrot.quote")}</p>
+          <Img src={`${MEDIA}/parrot_street.jpg`} alt="Walking in the street with Parrot on the shoulder" />
+        </div>
+      </div>
+    </>
+  );
+}
+
+function SoundRouteLinks() {
+  const { t } = useLanguage();
+  return (
+    <div className="flex items-center gap-6 flex-wrap mt-2">
+      <a
+        href={SOUNDROUTE_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="inline-flex items-center min-h-12 px-6 border-[1.5px] border-[#111111] rounded-full text-lg hover:opacity-60 transition-opacity"
+      >
+        {t("soundroute.open")}
+      </a>
+    </div>
+  );
+}
+
 const PROJECT_BODY: Record<string, () => ReactNode> = {
   "1": () => <GrowTogether />,
   "2": () => <TravellersLivingRoom />,
   "3": () => <Stockwell />,
   "4": () => <OrbitalTime />,
+  "5": () => <SoundRoute />,
 };
 
 function ProjectDetail() {
@@ -265,7 +392,7 @@ function ProjectDetail() {
       <main style={{ overflowAnchor: "none" }} className="px-3 lg:px-5 pt-[88px] lg:pt-[120px] pb-20 lg:pb-40 flex flex-col gap-24 lg:gap-40">
         {PROJECT_ORDER.map((projectId) => (
           <article key={projectId} data-project-id={projectId} className="flex flex-col gap-3 lg:gap-5 scroll-mt-16">
-            <ProjectHeader id={projectId} />
+            <ProjectHeader id={projectId} extra={projectId === "5" ? <SoundRouteLinks /> : undefined} />
             {PROJECT_BODY[projectId]()}
           </article>
         ))}

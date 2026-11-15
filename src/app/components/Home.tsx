@@ -19,7 +19,12 @@ const projectThumbnails: Record<number, { thumbnail: string; video?: string }> =
   4: {
     thumbnail: "https://media.yujingshistudio.com/time_rotate.mp4",
   },
+  5: {
+    thumbnail: "https://media.yujingshistudio.com/soundroute_ui.jpg",
+  },
 };
+
+const SOUNDROUTE_URL = "https://soundroute.yujingshistudio.com";
 
 // 能悬停的设备（电脑鼠标）：悬停时播放。
 // 手机、平板等没有悬停的设备：视频大半进入屏幕时自动静音播放，滑出屏幕就暂停。
@@ -76,7 +81,7 @@ export function Home() {
   const [isLeftColumnHovered, setIsLeftColumnHovered] = useState(false);
   const [isRightColumnHovered, setIsRightColumnHovered] = useState(false);
 
-  const projects = [1, 3, 4, 2].map((id) => ({
+  const projects = [5, 1, 3, 4, 2].map((id) => ({
     id,
     title: t(`project.${id}.title`),
     subtitle: t(`project.${id}.subtitle`),
@@ -212,28 +217,52 @@ export function Home() {
             <h2 className="tracking-tight mb-8 text-[28px] lg:text-[36px] italic font-bold">{t("projects.title")}</h2>
             <div className="space-y-8 lg:space-y-6">
               {projects.map((project) => (
-                <button
-                  key={project.id}
-                  type="button"
-                  onClick={() => navigate(`/project/${project.id}`)}
-                  onMouseMove={handleMouseMove}
-                  onMouseEnter={handleMouseEnter}
-                  onMouseLeave={handleMouseLeave}
-                  className="block w-full group lg:cursor-none"
-                >
-                  <div className="aspect-[4/3] overflow-hidden relative">
-                    {project.thumbnail.endsWith(".mp4") ? (
-                      <CoverVideo src={project.thumbnail} />
-                    ) : (
-                      <ImageWithLoading
-                        src={project.thumbnail}
-                        alt={project.title}
-                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                      />
+                <div key={project.id}>
+                  <button
+                    type="button"
+                    onClick={() => navigate(`/project/${project.id}`)}
+                    onMouseMove={handleMouseMove}
+                    onMouseEnter={handleMouseEnter}
+                    onMouseLeave={handleMouseLeave}
+                    className="block w-full group lg:cursor-none"
+                  >
+                    <div className="aspect-[4/3] overflow-hidden relative">
+                      {project.id === 5 ? (
+                        // SoundRoute：竖屏界面截图放在浅蓝白底板中间
+                        <div className="w-full h-full flex items-center justify-center bg-[radial-gradient(120%_90%_at_70%_65%,#c7d4fb_0%,#e6e9f9_55%,#eef0fb_100%)]">
+                          <img
+                            src={project.thumbnail}
+                            alt={project.title}
+                            className="h-[86%] w-auto aspect-[778/1716] object-cover block rounded-[14px] lg:rounded-[28px] shadow-[0_12px_40px_rgba(40,60,140,0.18)] transition-transform duration-500 group-hover:scale-105"
+                          />
+                        </div>
+                      ) : project.thumbnail.endsWith(".mp4") ? (
+                        <CoverVideo src={project.thumbnail} />
+                      ) : (
+                        <ImageWithLoading
+                          src={project.thumbnail}
+                          alt={project.title}
+                          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        />
+                      )}
+                    </div>
+                  </button>
+                  <div className="mt-2 flex flex-col lg:flex-row lg:justify-between gap-1.5 lg:gap-4 text-sm leading-snug tracking-wider">
+                    <button type="button" onClick={() => navigate(`/project/${project.id}`)} className="text-left">
+                      {project.subtitle}
+                    </button>
+                    {project.id === 5 && (
+                      <a
+                        href={SOUNDROUTE_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="self-start shrink-0 underline underline-offset-[3px] hover:opacity-60 transition-opacity min-h-8 lg:min-h-0 inline-flex items-center"
+                      >
+                        {t("soundroute.tryLive")}
+                      </a>
                     )}
                   </div>
-                  <p className="mt-2 text-sm leading-snug tracking-wider text-left">{project.subtitle}</p>
-                </button>
+                </div>
               ))}
             </div>
           </div>
@@ -291,7 +320,7 @@ export function Home() {
               <div className="flex-1">
                 <div className="aspect-[3/4] overflow-hidden relative">
                   <ImageWithLoading
-                    src="https://media.yujingshistudio.com/me.jpg"
+                    src="https://media.yujingshistudio.com/me1.jpg"
                     alt="Yujing Shi"
                     className="w-full h-full object-cover"
                   />
