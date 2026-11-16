@@ -209,7 +209,8 @@ export function Home() {
           onMouseEnter={handleRightColumnMouseEnter}
           onMouseLeave={handleRightColumnMouseLeave}
         >
-          <div ref={introRef} className="lg:min-h-screen flex items-start lg:items-end px-3 pb-8">
+          {/* 电脑上：介绍文字从左边大标题的底部开始，下面紧接 PROJECTS，第一屏就能看到项目 */}
+          <div ref={introRef} className="px-3 pb-8 lg:pt-[calc(6rem+min(20vw,25rem))]">
             <p className="text-lg lg:text-2xl leading-relaxed font-light">{t("intro.description")}</p>
           </div>
 
