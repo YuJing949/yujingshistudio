@@ -1,0 +1,64 @@
+.portfolio-cover {
+  position:relative;
+  display:block;
+  background:#f3f4f6;
+  overflow:hidden;
+  color:white;
+}
+.portfolio-cover .project-caption {
+  position:absolute;
+  inset:auto 0 0;
+  display:flex;
+  flex-direction:column;
+  justify-content:end;
+  gap:5px;
+  padding:72px 24px 23px;
+  pointer-events:none;
+  background:linear-gradient(transparent,rgba(0,0,0,.73));
+  color:white;
+  text-align:left;
+  font:400 16px/1.42 "Noto Sans",Arial,sans-serif;
+  letter-spacing:normal;
+  opacity:0;
+  transition:opacity .22s ease;
+}
+.project-caption b{font-size:24px;font-weight:600;line-height:1.18;letter-spacing:-.025em}
+.portfolio-cover:hover .project-caption,
+.portfolio-cover:focus-visible .project-caption,
+.portfolio-cover:focus-within .project-caption{opacity:1}
+.portfolio-cover:focus-visible{outline:2px solid #111;outline-offset:3px}
+.portfolio-cover .phone-cover {
+  background:radial-gradient(120% 90% at 70% 65%,#c7d4fb,#e6e9f9 55%,#eef0fb);
+  display:flex;justify-content:center;
+  place-items:center;
+  width:100%;height:100%;
+}
+.portfolio-cover .phone-cover img{display:block;width:auto;height:86%;max-height:100%;border-radius:6% / 3%;box-shadow:0 12px 40px #283c8c2e}
+@media(hover:none){
+  .portfolio-cover .project-caption{opacity:1}
+}
+@media(max-width:767px){
+  .portfolio-cover .project-caption{font-size:13px;padding:44px 13px 14px;gap:3px}
+  .project-caption b{font-size:18px}
+}
+@media(prefers-reduced-motion:reduce){
+  .portfolio-cover .project-caption{transition:none}
+}
+
+.gallery-pair {
+  display: grid;
+  gap: 12px;
+  align-items: start;
+}
+.portfolio-cover { aspect-ratio: 4 / 3; width: 100%; }
+.tile-stockwell-model { aspect-ratio: 2023 / 2933; }
+@media (min-width: 1024px) {
+  .gallery-pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+  .tile-5 { aspect-ratio: 3 / 4; }
+  .stockwell-pair { grid-template-columns: 70% minmax(0, 1fr); }
+  .tile-1, .tile-2 { aspect-ratio: 16 / 9; }
+  .tile-4 { width: 60%; margin-left: auto; aspect-ratio: 1; }
+}

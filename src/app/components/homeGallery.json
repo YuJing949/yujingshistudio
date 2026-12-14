@@ -1,0 +1,74 @@
+{
+  "rows": [
+    [
+      "hero"
+    ],
+    [
+      "5",
+      "parrot"
+    ],
+    [
+      "1"
+    ],
+    [
+      "4"
+    ],
+    [
+      "3",
+      "stockwell-model"
+    ],
+    [
+      "2"
+    ]
+  ],
+  "projects": {
+    "5": {
+      "src": "soundroute_ui.jpg",
+      "path": "/project/5",
+      "summary": [
+        "Record a walk and follow someone else’s route by ear.",
+        "录下沿途的声音，也能循着声音走一遍别人的路线。"
+      ]
+    },
+    "parrot": {
+      "src": "parrot_studio.jpg",
+      "path": "/project/5#parrot",
+      "summary": [
+        "A shoulder-worn device lets walkers record and exchange sound routes.",
+        "一只搭在肩上的小鸟，让人们记录并交换声音路线。"
+      ]
+    },
+    "1": {
+      "src": "plant_stick.mp4",
+      "path": "/project/1",
+      "summary": [
+        "A modular planter lets neighbours grow herbs and share the harvest.",
+        "用模块化花盆种植香草，与邻居分享收获。"
+      ]
+    },
+    "2": {
+      "src": "tala_home.mp4",
+      "path": "/project/2",
+      "summary": [
+        "A portable light brings the intimacy of a living room into public space.",
+        "一盏便携灯，把客厅的亲密氛围带到公共空间。"
+      ]
+    },
+    "3": {
+      "src": "stockwell_render2.jpg",
+      "path": "/project/3",
+      "summary": [
+        "Artists at Stockwell helped design a rack for drying and displaying their work.",
+        "与 Stockwell 的艺术家共同设计一件晾晒和展示作品的家具。"
+      ]
+    },
+    "4": {
+      "src": "time_rotate.mp4",
+      "path": "/project/4",
+      "summary": [
+        "A timer measures time through personal memories.",
+        "用个人记忆衡量时间的计时器。"
+      ]
+    }
+  }
+}

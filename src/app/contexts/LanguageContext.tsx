@@ -21,7 +21,7 @@ const translations = {
     "intro.greeting.line1": "Hi, I'm",
     "intro.greeting.line2": "Yujing Shi",
     "intro.description":
-      "I’m a product and experience designer exploring embodied and playful interaction, working at the intersection of product design, computing and spatial experience. I’m currently studying Innovation Design Engineering, a joint programme between the Royal College of Art and Imperial College London, and hold a BA in Product and Furniture Design from UAL.",
+      "I’m a product designer and design strategist working across behavioural design and embodied interaction. I’m currently studying Innovation Design Engineering, a joint programme between the RCA and Imperial, and hold a BA in Product and Furniture Design from UAL.",
 
     // Projects
     "projects.title": "PROJECTS",
@@ -65,12 +65,15 @@ const translations = {
     "soundroute.record.title": "Record",
     "soundroute.record.text": "Walk and record up to five minutes of sound. The route is saved with it.",
     "soundroute.listen.title": "Listen",
-    "soundroute.listen.text": "Reach a place where someone recorded and hear what they heard. Turn towards it to hear it clearer.",
+    "soundroute.listen.text": "Reach a place where someone recorded and hear what they heard. Turn towards the sound to hear it more clearly.",
     "soundroute.city.title": "City",
     "soundroute.city.text": "Public journeys glow as blue areas on a shared map of the city.",
     "parrot.label": "Where it started",
     "parrot.title": "Parrot",
-    "parrot.text": "SoundRoute began as Parrot, a wearable device that rests on your shoulder, held by an umbrella. Instead of looking at Google Maps, you put your phone inside it and let other people’s memories lead your walk.",
+    "parrot.text": "SoundRoute can be used with Parrot, a wearable device that rests on your shoulder. Instead of looking at Google Maps, let other people’s memories lead your walk.",
+    "parrot.walk": "Parrot sits on your shoulder and listens to the city with you. Stroke its head to record the sounds of your walk. Parrot pins each recording to the map in SoundRoute, turning your walk into a sound route you can replay and share.",
+    "parrot.explore": "Explore SoundRoute",
+    "parrot.process": "Development Process",
     "parrot.keywords": "Wearable design, sound interaction",
     "parrot.meta": "3rd year BA Project · Chelsea College of Arts · Feb – May 2026",
     "parrot.quote": "“The individual experience is the richest but most invisible layer of the city.”",
@@ -79,7 +82,6 @@ const translations = {
     "contact.title": "CONTACT",
     "contact.email": "Email",
     "contact.instagram": "Instagram",
-    "contact.behance": "Behance",
     "contact.linkedin": "LinkedIn",
   },
   zh: {
@@ -92,7 +94,7 @@ const translations = {
     "intro.greeting.line1": "你好",
     "intro.greeting.line2": "我是石宇静",
     "intro.description":
-      "我是一名产品与体验设计师，致力于探索具身化与趣味性的交互设计，工作领域涵盖产品设计、计算科学与空间体验的交叉地带。现就读于英国皇家艺术学院与帝国理工学院联合开设的创新设计工程专业，并持有伦敦艺术大学产品与家具设计学士学位。",
+      "我是一名产品设计师和设计策略师，关注行为设计与具身交互。目前就读于英国皇家艺术学院与帝国理工学院联合开设的创新设计工程专业，本科毕业于伦敦艺术大学产品与家具设计专业。",
 
     // Projects
     "projects.title": "过往项目",
@@ -141,7 +143,10 @@ const translations = {
     "soundroute.city.text": "公开的旅程会在共享的城市地图上亮成一片片蓝色光区。",
     "parrot.label": "起点",
     "parrot.title": "Parrot",
-    "parrot.text": "SoundRoute 源于 Parrot：一个搭在肩上、由雨伞支撑的可穿戴装置。不用看谷歌地图，把手机放进它里面，让别人的记忆带你走。",
+    "parrot.text": "SoundRoute 可以与搭在肩上的可穿戴装置 Parrot 配合使用。无需查看谷歌地图，让他人的记忆带你漫步。",
+    "parrot.walk": "Parrot 停在你的肩头，和你一起聆听城市。轻抚它的头，录下沿途的声音。Parrot 会在 SoundRoute 地图上标记每段录音的位置，把一次散步变成一条可以回放和分享的声音路线。",
+    "parrot.explore": "探索 SoundRoute",
+    "parrot.process": "设计过程",
     "parrot.keywords": "可穿戴设计，声音交互",
     "parrot.meta": "本科三年级项目 · 切尔西艺术学院 · 2026 年 2–5 月",
     "parrot.quote": "“个人的经历，是城市里最丰富、却最看不见的一层。”",
@@ -150,7 +155,6 @@ const translations = {
     "contact.title": "联系方式",
     "contact.email": "电子邮箱",
     "contact.instagram": "Instagram",
-    "contact.behance": "Behance",
     "contact.linkedin": "LinkedIn",
   },
 };

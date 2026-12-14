@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Parrot · 3D</title><link rel="stylesheet" href="style.css?v=connect2"></head>
+<body><div id="loading"><article><div class="track" role="progressbar" aria-label="加载进度" aria-valuenow="0"><div id="meter"></div></div><div id="percent">0%</div><button id="again" hidden>重新加载</button></article></div><script>const loader=document.getElementById('loading'),pct=document.getElementById('percent'),meter=document.getElementById('meter')
+const delay=ms=>new Promise(r=>setTimeout(r,ms)),paint=()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))
+let maxPct=0
+function progress(value){
+ maxPct=Math.max(maxPct,Math.min(100,Math.floor(value)))
+ meter.style.transform='scaleX('+maxPct/100+')'
+ meter.parentElement.setAttribute('aria-valuenow',maxPct)
+ pct.textContent=maxPct+'%'
+}
+function cover(){
+ maxPct=0;progress(0)
+ loader.classList.remove('away')
+ document.querySelectorAll('header,main').forEach(el=>el.inert=true)
+}
+async function reveal(){
+ progress(100);await paint();await delay(160)
+ loader.classList.add('away')
+ await delay(270);document.querySelectorAll('header,main').forEach(el=>el.inert=false)
+}
+function fail(err){
+ console.error(err);loader.classList.remove('away')
+ pct.textContent=document.documentElement.lang==='en'?'Could not load the model. Check WebGL 2 support and retry.':err.message==='gpu'?'请开启 WebGL 2 硬件加速后重试':'资源未能加载，请重试'
+ document.getElementById('again').hidden=false
+}
+document.getElementById('again').onclick=()=>location.reload()
+cover()
+window.addEventListener('error',e=>{if(!loader.classList.contains('away'))fail(e.error||new Error())},true)
+</script>
+<header><button id="reset"></button>
+<button id="full" aria-label="全屏" title="全屏"><svg viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button></header>
+<main><nav aria-label="设计亮点"></nav><p id="caption"></p>
+<section id="stage" aria-label="PARROT 三维展示"><canvas tabindex="0" aria-label="拖动或使用方向键旋转，双击复位"></canvas>
+<p id="hint"><svg viewBox="0 0 32 22"><path d="M12 16C-3 15 0 5 16 5s19 10 4 11m4-4-4 4 5 3"/></svg><span>拖动旋转 · 滚轮缩放</span></p><p id="error" hidden>请使用支持 WebGL 2 的浏览器，开启硬件加速后重新打开。</p></section></main>
+<script src="features.js?v=connect2"></script><script src="parts.js"></script><script src="en.js?v=connect2"></script><script src="engine.js"></script><script src="main.js?v=connect2"></script></body></html>

@@ -1,5 +1,6 @@
 import React, { ReactNode, useEffect, useState } from "react";
-import { useParams, useNavigate } from "react-router";
+import { Link, useParams, useNavigate, useLocation } from "react-router";
+import { ParrotImage } from "./ParrotImage";
 import { Header } from "./Header";
 import { ImageWithLoading, VideoWithLoading } from "./MediaWithLoading";
 import { useLanguage } from "../contexts/LanguageContext";
@@ -208,7 +209,7 @@ function PhoneTry() {
 }
 
 function SoundRoute() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const steps = ["record", "listen", "city"];
   return (
     <>
@@ -227,7 +228,7 @@ function SoundRoute() {
           ))}
         </div>
       </div>
-      <div className={`${twoCol} gap-y-6 pt-14 pb-4 lg:pt-[100px] lg:pb-10`}>
+      <div id="parrot" className={`${twoCol} gap-y-6 pt-16 lg:pt-[100px]`}>
         <div className="flex flex-col gap-2">
           <p className="text-base text-gray-500">{t("parrot.label")}</p>
           <h2 className="font-bold tracking-tight leading-[1.05] text-[32px] lg:text-5xl">{t("parrot.title")}</h2>
@@ -238,6 +239,38 @@ function SoundRoute() {
           <p className="text-sm leading-snug text-gray-500">{t("parrot.meta")}</p>
         </div>
       </div>
+      <ParrotImage name="lineup" alt="Three Parrots showing the curved light strips" />
+      <div className="mt-4 h-[66dvh] min-h-[490px] lg:mt-10 lg:h-[76dvh] lg:min-h-[480px]">
+        <iframe
+          key={language}
+          className="parrot-viewer block size-full border-0"
+          title={language === "zh" ? "Parrot 三维交互展示" : "Interactive 3D model of Parrot"}
+          src={`/parrot/?lang=${language}`}
+          loading="lazy"
+          allowFullScreen
+        />
+      </div>
+      <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[60%_minmax(0,1fr)] lg:gap-10">
+        <ParrotImage name="base" alt="Parrot above its detachable magnetic base" sizes="(min-width: 1024px) 60vw, 100vw" />
+        <div className="lg:pt-[min(13.9vw,200px)]">
+          <p className="text-base leading-[1.55] lg:text-xl">{t("parrot.walk")}</p>
+          <Link
+            to="/project/5#soundroute"
+            className="group mt-8 inline-flex items-baseline gap-[.35em] border-b border-current pb-0.5 text-base font-medium transition-opacity hover:opacity-60 lg:text-xl"
+            onClick={(event) => {
+              if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+              const target = document.getElementById("soundroute");
+              target?.focus({ preventScroll: true });
+              target?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+            }}
+          >
+            {t("parrot.explore")}
+            <span aria-hidden="true" className="motion-safe:transition-transform motion-safe:group-hover:translate-x-[5px]">→</span>
+          </Link>
+        </div>
+      </div>
+      <ParrotImage name="shoulder" alt="Parrot resting on a walker's shoulder" className="block h-auto w-full lg:ml-auto lg:w-[70%]" />
+      <h3 className="pb-3 text-2xl font-bold leading-[1.15] lg:text-[30px]">{t("parrot.process")}</h3>
       <Img src={`${MEDIA}/parrot_studio.jpg`} alt="Parrot worn on the shoulder under an umbrella" />
       <div className={`${twoCol} gap-y-3 lg:gap-y-5 lg:items-end`}>
         <Img
@@ -286,6 +319,7 @@ const PROJECT_BODY: Record<string, () => ReactNode> = {
 function ProjectDetail() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
+  const { hash } = useLocation();
   const [showBack, setShowBack] = useState(false);
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
   const [headerVisible, setHeaderVisible] = useState(true);
@@ -327,8 +361,10 @@ function ProjectDetail() {
   // 打开某个项目时滚到它。上面项目的图片陆续加载会把它往下推，
   // 所以在所有图片加载完之前（最多 10 秒），每当高度变了就再对齐一次；用户自己一滚动就停止。
   useEffect(() => {
-    if (!id) return;
-    const element = document.querySelector(`[data-project-id="${id}"]`);
+    if (!id || (id === "5" && hash === "#soundroute")) return;
+    const element = id === "5" && hash === "#parrot"
+      ? document.getElementById("parrot")
+      : document.querySelector(`[data-project-id="${id}"]`);
     if (!element) return;
     let stopped = false;
     const stop = () => {
@@ -369,7 +405,7 @@ function ProjectDetail() {
       window.removeEventListener("touchstart", stop);
       window.removeEventListener("keydown", stop);
     };
-  }, [id]);
+  }, [id, hash]);
 
   return (
     <div className="min-h-screen bg-white">
@@ -396,7 +432,7 @@ function ProjectDetail() {
 
       <main style={{ overflowAnchor: "none" }} className="px-3 lg:px-5 pt-[88px] lg:pt-[120px] pb-20 lg:pb-40 flex flex-col gap-24 lg:gap-40">
         {PROJECT_ORDER.map((projectId) => (
-          <article key={projectId} data-project-id={projectId} className="flex flex-col gap-3 lg:gap-5 scroll-mt-16">
+          <article key={projectId} data-project-id={projectId} id={projectId === "5" ? "soundroute" : undefined} tabIndex={projectId === "5" ? -1 : undefined} className="flex flex-col gap-3 lg:gap-5 scroll-mt-16">
             <ProjectHeader id={projectId} extra={projectId === "5" ? <SoundRouteLinks /> : undefined} />
             {PROJECT_BODY[projectId]()}
           </article>

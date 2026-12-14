@@ -1,3 +1,15 @@
 @import './fonts.css';
 @import './tailwind.css';
 @import './theme.css';
+
+/* Keep the original space in the article when native fullscreen is unavailable. */
+body:has(.parrot-viewer[data-expanded]) {
+  overflow: hidden;
+}
+.parrot-viewer[data-expanded] {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  height: 100dvh;
+  background: white;
+}
