@@ -148,10 +148,10 @@ export function Home() {
                 <div>
                   <p className="text-base lg:text-xl text-gray-500 mb-1 lg:mb-2">{t("contact.email")}</p>
                   <a
-                    href="mailto:shi.yujing@outlook.com"
-                    className="block text-lg lg:text-xl hover:opacity-60 transition-opacity"
+                    href="mailto:yujing.shi26@imperial.ac.uk"
+                    className="block text-lg lg:text-xl hover:opacity-60 transition-opacity [overflow-wrap:anywhere]"
                   >
-                    shi.yujing@outlook.com
+                    yujing.shi26@imperial.ac.uk
                   </a>
                 </div>
               </div>
