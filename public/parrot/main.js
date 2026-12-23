@@ -145,13 +145,35 @@ const nodes=[]
 let section=0,pick=-1,over=-1
 const panel=document.createElement('div')
 panel.id='parts'
-panel.innerHTML='<svg id="leaders"></svg><div id="labels"></div><div id="readout" aria-live="polite"></div><div id="tabs"></div><button id="closeParts">‹　重新装配</button>'
+panel.innerHTML='<button id="closeParts"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M2 10h15m-6-6 6 6-6 6"/></svg><span></span><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M18 10H3m6-6-6 6 6 6"/></svg></button><svg id="leaders"></svg><div id="labels"></div><div id="readout" aria-live="polite"></div><div id="tabs"></div>'
 stage.append(panel)
-if(en)$('#closeParts').textContent='← Reassemble'
+$('#closeParts span').textContent=en?'Reassemble':'重新装配'
 const tabButtons=catalogue.map(([name],i)=>{
  let b=document.createElement('button');b.textContent=name;b.onclick=()=>focusGroup(i);$('#tabs').append(b);return b
 })
-$('#closeParts').onclick=()=>select(0)
+const assembleButton=$('#closeParts')
+assembleButton.onclick=()=>select(0)
+// The model can finish loading below the fold. Start only when both the
+// assembly control and a useful portion of the viewer are on screen.
+let stageVisible=false,buttonVisible=false
+function syncCue(){
+ const visible=!busy&&!document.hidden&&selected===EXPLORE&&stageVisible&&buttonVisible
+ assembleButton.classList.toggle('cue',visible)
+}
+const cueObserver=new IntersectionObserver(entries=>{
+ for(const entry of entries){
+  if(entry.target===stage)stageVisible=entry.intersectionRatio>=.3
+  else buttonVisible=entry.intersectionRatio>=.9
+ }
+ syncCue()
+},{threshold:[0,.3,.9]})
+cueObserver.observe(stage)
+cueObserver.observe(assembleButton)
+document.addEventListener('visibilitychange',syncCue)
+assembleButton.addEventListener('pointerdown',()=>assembleButton.classList.add('pressing'))
+for(const event of ['pointerup','pointercancel','pointerleave','lostpointercapture']){
+ assembleButton.addEventListener(event,()=>assembleButton.classList.remove('pressing'))
+}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&selected===EXPLORE)select(0)})
 function offsets(id,s){
  const side=[441,444,186,1191,1189,1190].includes(id)?-1:1
@@ -209,13 +231,14 @@ function entry(id){
 }
 function explain(){
  let k=over>=0?over:pick,row=labels()[k]
- $('#readout').textContent=row?row[0]+'　'+row[2]:en?'Select a label to learn more · Drag to rotate':'点选标注查看零件说明 · 拖动旋转'
+ $('#readout').textContent=row?row[0]+'　'+row[2]:en?'Drag to rotate · Select a part to learn more':'拖动旋转 · 点选零件查看说明'
  Array.from($('#labels').children).forEach((el,i)=>el.classList.toggle('chosen',i===k))
  wake()
 }
 function initParts(){
  over=pick=-1
  document.body.classList.toggle('exploring',selected===EXPLORE)
+ syncCue()
  if(selected!==EXPLORE)return
  tabButtons.forEach((el,i)=>el.setAttribute('aria-pressed',section===i))
  $('#labels').replaceChildren();$('#leaders').replaceChildren()
@@ -371,45 +394,27 @@ function unpack(data){
  }
  if(k!==data.length)throw Error('geometry')
 }
-let loadedInside=false,busy=true
+let busy=true
 async function initial(){
  await paint();progress(8)
- const [shell,light,voice,env,field]=await fetchGroup(['exterior.bin','lighting.bin','speaker.bin','studio.bin','arc.png'],8,71)
+ const [shell,light,voice,env,field,insideData]=await fetchGroup(['exterior.bin','lighting.bin','speaker.bin','studio.bin','arc.png','electronics.bin'],8,71)
  progress(74);await paint()
  studio=new T.DataTexture(env,128,448)
  studio.wrapS=T.RepeatWrapping;studio.magFilter=studio.minFilter=T.LinearFilter;studio.needsUpdate=true
  shape=field
- unpack(shell);unpack(light);unpack(voice)
+ unpack(shell);unpack(light);unpack(voice);unpack(insideData)
  progress(83);await paint()
- resize(); select(0);start=null
+ select(EXPLORE);state=target.slice();start=null;resize()
  draw();progress(94)
  await paint()
  draw();renderer.getContext().finish()
- ready=true;await reveal();busy=false
+ ready=true;await reveal();busy=false;syncCue();wake()
 }
-async function enterInside(){
- if(busy)return
- busy=true;cover()
- try{
-  await paint()
-  const [data]=await fetchGroup(['electronics.bin'],0,78)
-  unpack(data);progress(90)
-  const prior=state.slice();state=[...pose(EXPLORE)];start=null;draw()
-  renderer.getContext().finish()
-  state=prior;draw()
-  loadedInside=true;select(EXPLORE);begin=performance.now()+230
-  await reveal();busy=false
- }catch(e){fail(e)}
-}
-
-
-
 const buttons=features.map(([title],i)=>{
  let b=document.createElement('button');b.textContent=title
  b.onclick=()=>select(selected===i?0:i);$('nav').append(b);return b
 })
 function select(i){
- if(i===EXPLORE&&!loadedInside){enterInside();return}
  transitionPair(i,performance.now())
  selected=i;section=0;initParts();velocity=0;hover=[0,0];moved=false;start=state.slice();target=pose(i)
  start[0]-=360*Math.round((start[0]-target[0])/360);begin=performance.now()
@@ -523,7 +528,9 @@ function draw(t=performance.now()){
  d=d*(1-open)+open*h/2/Math.tan(cam.fov*Math.PI/360)*fit
  const center=new T.Vector3(x,y,z)
  cam.position.set(Math.sin(a)*Math.cos(e),Math.sin(e),Math.cos(a)*Math.cos(e)).multiplyScalar(d).add(center)
- cam.lookAt(center);cam.setViewOffset(canvas.width,canvas.height,wide()?-.125*canvas.width*(1-open):0,canvas.height*.02,canvas.width,canvas.height)
+ // Keep the base above the instructions in shallow landscape embeds.
+ const overviewShift=section===0?open*clamp((aspect-1.15)*.21,0,.105):0
+ cam.lookAt(center);cam.setViewOffset(canvas.width,canvas.height,wide()?-.125*canvas.width*(1-open):0,canvas.height*(.02+overviewShift),canvas.width,canvas.height)
  bird.position.y=lift
  for(let {o,kind,base,prepass,id} of nodes){
   const external=[441,442,443,444].includes(id),inner=id>1000&&![1187,1191].includes(id)

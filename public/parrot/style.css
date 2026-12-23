@@ -94,3 +94,32 @@ body:has(nav button:not(:first-child)[aria-pressed=true]) #hint{display:none}
  nav button{font-size:16px;line-height:2.1}
  #caption{font-size:14px;line-height:1.4;margin-bottom:10px}
 }
+
+/* Assembly control stays clear of the part labels and fullscreen toggle. */
+#closeParts{
+ top:clamp(10px,3vh,32px);left:50%;transform:translateX(-50%);
+ display:flex;align-items:center;gap:12px;min-height:48px;padding:0 22px;
+ background:transparent;color:#191919;letter-spacing:-.025em;
+ font-size:18px;font-weight:500;min-width:182px;justify-content:center
+}
+#closeParts span{border-bottom:1px solid currentColor}
+#closeParts svg{width:20px;fill:none;stroke:currentColor;stroke-width:1.45;overflow:visible}
+#closeParts svg:first-child{--shift:4px}
+#closeParts svg:last-child{--shift:-4px}
+#closeParts{touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none}
+#closeParts:focus-visible{outline:1px solid #333;outline-offset:-2px}
+#closeParts:is(:active,.pressing){color:#777;transition:none}
+@media(prefers-reduced-motion:no-preference){
+ #closeParts svg{transition:transform .22s ease-out}
+ #closeParts.cue svg{animation:join 1.45s ease-in-out 2,remind 5s ease-in-out 2.9s infinite}
+ @keyframes join{0%,28%,90%,100%{transform:none}60%{transform:translateX(var(--shift))}}
+ @keyframes remind{0%,80%,100%{transform:none}90%{transform:translateX(var(--shift))}}
+ @media(hover:hover) and (pointer:fine){
+  #closeParts.cue:hover svg{animation:none;transform:translateX(var(--shift))}
+ }
+ #closeParts:is(:active,.pressing) svg{animation:none;transform:translateX(var(--shift));transition-duration:65ms}
+}
+@media(max-width:600px),(max-height:500px){
+ #closeParts{min-height:44px;min-width:160px;font-size:16px;padding:0 12px;gap:10px;top:8px}
+ #closeParts svg{width:17px}
+}

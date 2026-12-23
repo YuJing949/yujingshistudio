@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Parrot · 3D</title><link rel="stylesheet" href="style.css?v=connect2"></head>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Parrot · 3D</title><link rel="stylesheet" href="style.css?v=cue3"></head>
 <body><div id="loading"><article><div class="track" role="progressbar" aria-label="加载进度" aria-valuenow="0"><div id="meter"></div></div><div id="percent">0%</div><button id="again" hidden>重新加载</button></article></div><script>const loader=document.getElementById('loading'),pct=document.getElementById('percent'),meter=document.getElementById('meter')
 const delay=ms=>new Promise(r=>setTimeout(r,ms)),paint=()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))
 let maxPct=0
@@ -33,4 +33,4 @@ window.addEventListener('error',e=>{if(!loader.classList.contains('away'))fail(e
 <main><nav aria-label="设计亮点"></nav><p id="caption"></p>
 <section id="stage" aria-label="PARROT 三维展示"><canvas tabindex="0" aria-label="拖动或使用方向键旋转，双击复位"></canvas>
 <p id="hint"><svg viewBox="0 0 32 22"><path d="M12 16C-3 15 0 5 16 5s19 10 4 11m4-4-4 4 5 3"/></svg><span>拖动旋转 · 滚轮缩放</span></p><p id="error" hidden>请使用支持 WebGL 2 的浏览器，开启硬件加速后重新打开。</p></section></main>
-<script src="features.js?v=connect2"></script><script src="parts.js"></script><script src="en.js?v=connect2"></script><script src="engine.js"></script><script src="main.js?v=connect2"></script></body></html>
+<script src="features.js?v=cue3"></script><script src="parts.js"></script><script src="en.js?v=cue3"></script><script src="engine.js"></script><script src="main.js?v=cue3"></script></body></html>
