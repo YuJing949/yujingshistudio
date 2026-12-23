@@ -316,12 +316,21 @@ const PROJECT_BODY: Record<string, () => ReactNode> = {
   "5": () => <SoundRoute />,
 };
 
+// 只在非交互媒体上提供返回快捷方式，避免挡住嵌入页面、链接和控件。
+function canShowBack(event: React.MouseEvent<HTMLElement>) {
+  const target = event.target;
+  return target instanceof Element &&
+    target.matches("img, video:not([controls])") &&
+    !target.closest("a, button, [role='button']") &&
+    event.clientX < window.innerWidth / 5 &&
+    window.matchMedia("(min-width: 64rem) and (hover: hover) and (pointer: fine)").matches;
+}
+
 function ProjectDetail() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const { hash } = useLocation();
-  const [showBack, setShowBack] = useState(false);
-  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
+  const [backPosition, setBackPosition] = useState<{ x: number; y: number } | null>(null);
   const [headerVisible, setHeaderVisible] = useState(true);
   const [, setLastScrollY] = useState(0);
 
@@ -334,16 +343,8 @@ function ProjectDetail() {
   };
 
   useEffect(() => {
-    const handleMouseMove = (e: MouseEvent) => {
-      setMousePosition({ x: e.clientX, y: e.clientY });
-      setShowBack(e.clientX < window.innerWidth / 5);
-    };
-    window.addEventListener("mousemove", handleMouseMove);
-    return () => window.removeEventListener("mousemove", handleMouseMove);
-  }, []);
-
-  useEffect(() => {
     const handleScroll = () => {
+      setBackPosition(null);
       const currentScrollY = window.scrollY;
       setLastScrollY((prevScrollY) => {
         if (currentScrollY > prevScrollY && currentScrollY > 50) {
@@ -416,21 +417,35 @@ function ProjectDetail() {
         isVisible={headerVisible}
       />
 
-      {showBack && (
+      {backPosition && (
         <div
-          className="fixed z-50 cursor-pointer text-white text-xl hidden lg:block"
+          aria-hidden="true"
+          className="pointer-events-none fixed z-50 text-white text-xl hidden lg:block"
           style={{
-            left: `${mousePosition.x}px`,
-            top: `${mousePosition.y}px`,
+            left: backPosition.x,
+            top: backPosition.y,
             transform: "translate(-50%, -50%)",
           }}
-          onClick={() => handleNavigation("projects")}
         >
           back
         </div>
       )}
 
-      <main style={{ overflowAnchor: "none" }} className="px-3 lg:px-5 pt-[88px] lg:pt-[120px] pb-20 lg:pb-40 flex flex-col gap-24 lg:gap-40">
+      <main
+        style={{ overflowAnchor: "none", cursor: backPosition ? "pointer" : undefined }}
+        className="px-3 lg:px-5 pt-[88px] lg:pt-[120px] pb-20 lg:pb-40 flex flex-col gap-24 lg:gap-40"
+        onPointerMove={(event) => {
+          setBackPosition(event.pointerType === "mouse" && !event.buttons && canShowBack(event)
+            ? { x: event.clientX, y: event.clientY } : null);
+        }}
+        onPointerOut={() => setBackPosition(null)}
+        onClick={(event) => {
+          if (backPosition && canShowBack(event) && !event.defaultPrevented && event.detail > 0 &&
+              !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
+            handleNavigation("projects");
+          }
+        }}
+      >
         {PROJECT_ORDER.map((projectId) => (
           <article key={projectId} data-project-id={projectId} id={projectId === "5" ? "soundroute" : undefined} tabIndex={projectId === "5" ? -1 : undefined} className="flex flex-col gap-3 lg:gap-5 scroll-mt-16">
             <ProjectHeader id={projectId} extra={projectId === "5" ? <SoundRouteLinks /> : undefined} />
